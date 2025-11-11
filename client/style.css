@@ -1,0 +1,103 @@
+/* client/style.css */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}   
+
+#toolbar {
+    background-color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+#toolbar label {
+    font-weight: bold;
+}
+
+#toolbar button {
+    padding: 5px 10px;
+    border: 1px solid #ccc; 
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #f9f9f9; 
+}
+#toolbar button:hover {
+    background-color: #ddd;
+}
+
+#canvas-container {
+    position: relative;
+    /* We must set a size for the overlay to work */
+}
+
+#drawing-canvas {
+    background-color: #ffffff;
+    border: 2px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    cursor: crosshair;
+}
+
+#cursor-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicks to pass through to the canvas */
+    overflow: hidden; /* Hide cursors that go off-canvas */
+}
+
+/* This is the template for remote cursors */
+.remote-cursor {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border: 2px solid white;
+    border-radius: 50%;
+    transform: translate(-50%, -50%); /* Center on the point */
+    transition: top 0.05s linear, left 0.05s linear; /* Smooth movement */
+}
+
+#user-info {
+    margin-top: 20px;
+    width: 800px;
+}
+
+#user-list li {
+    list-style: none;
+    padding: 5px;
+}
+/* client/style.css - ADD THIS AT THE END */
+
+#main-content {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start; /* Aligns items to the top */
+    width: 100%;
+    justify-content: center; /* Keeps it centered */
+    gap: 20px;
+}
+
+#user-info {
+    margin-top: 0; /* Remove the old top margin */
+    width: 200px; /* Give the sidebar a fixed width */
+    background-color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+#toolbar button.active {
+    background-color: #007bff;
+    color: white;
+    box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    border: 1px solid #0056b3;
+}
