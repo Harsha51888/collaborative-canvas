@@ -11,7 +11,7 @@ const io = new Server(server);
 const PORT = process.env.PORT || 3000;
 
 // Serve the static client files
-const clientPath = path.join(__dirname, '..', 'client');
+const clientPath = path.join(process.cwd(), 'client');
 app.use(express.static(clientPath));
 
 // Store user data
